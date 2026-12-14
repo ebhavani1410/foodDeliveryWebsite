@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Sunday — good food, good mood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="authView" class="auth-view">
+    <section class="auth-panel">
+      <a class="brand" href="#"><span class="brand-mark">s.</span><span>sunday<span class="brand-dot">.</span></span></a>
+      <div class="auth-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEIGHBOURHOOD, DELIVERED</span>
+        <h1>A little joy<br>in <em>every</em> bite.</h1>
+        <p>Good food, from the places you love, brought right to your door.</p>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button class="auth-tab active" type="button" data-auth-tab="login">Log in</button>
+          <button class="auth-tab" type="button" data-auth-tab="signup">Create account</button>
+        </div>
+        <form id="authForm">
+          <label id="nameField" class="field hidden">Your name<input id="authName" type="text" autocomplete="name" placeholder="e.g. alexMorgan"></label>
+          <label class="field">Email address<input id="authEmail" type="email" autocomplete="email" placeholder="you@gmail.com" required></label>
+          <label class="field">Password<div class="password-input"><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required><span>•••</span></div></label>
+          <button class="button button-dark auth-submit" type="submit"><span id="authSubmitText">Log in</span><span>→</span></button>
+        </form>
+        <p id="authMessage" class="auth-message" aria-live="polite">Your next favourite meal is just a few clicks away.</p>
+      </div>
+      <div class="auth-footer"><span>© 2026 Sunday Foods</span><span>Made with <span class="heart">♥</span> and a little extra sauce</span></div>
+    </section>
+    <aside class="auth-art" aria-label="Delicious food, delivered fresh">
+      <div class="art-topline"><span>FRESH FROM YOUR FAVOURITES</span><span>01 — 04</span></div>
+      <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+      <div class="hero-food"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85" alt="Juicy cheeseburger with fresh lettuce"><span class="food-tag">THE GOOD<br>STUFF <b>↗</b></span></div>
+      <div class="art-sticker">MADE<br>FRESH<br><span>✳</span></div>
+      <div class="art-caption"><span class="caption-number">01</span><div><strong>Worth staying in for.</strong><span>Local favourites, delivered with love.</span></div><span class="caption-arrow">↗</span></div>
+      <div class="art-bottom"><span>GOOD FOOD. GOOD MOOD.</span><span>INDIA · EST. 2024</span></div>
+    </aside>
+  </main>
+
+  <div id="appView" class="app-view hidden">
+    <header class="topbar">
+      <a class="brand" href="#menu" data-view="menu"><span class="brand-mark">s.</span><span>sunday<span class="brand-dot">.</span></span></a>
+      <div class="delivery-location"><span class="location-pin">⌖</span><div><small>DELIVERING TO</small><strong>Home <span>⌄</span></strong></div></div>
+      <nav class="main-nav" aria-label="Main navigation"><button class="nav-link active" data-view="menu">Menu</button><button class="nav-link" data-view="orders">My orders</button></nav>
+      <div class="top-actions"><button class="profile-button"><span class="avatar">A</span><span id="userFirstName">Alex</span><span class="chevron">⌄</span></button><button id="logoutButton" class="logout-button" title="Log out" aria-label="Log out">↗</button></div>
+    </header>
+
+    <div id="menuPage" class="page-shell">
+      <section class="welcome-row"><div><span class="eyebrow"><span class="eyebrow-dot"></span> A GOOD DAY STARTS HERE</span><h1>Hey <span id="welcomeName">Alex</span>, what sounds <em>good?</em></h1><p>Find your feel-good food, made fresh and delivered fast.</p></div><div class="delivery-pill"><span>◷</span><div><strong>30–40 min</strong><small>Estimated delivery</small></div></div></section>
+      <section class="promo-banner"><div class="promo-copy"><span class="promo-kicker">A LITTLE SOMETHING FOR YOU</span><h2>Your first bite is<br><em>on us.</em></h2><p>Take 20% off your first order over ₹299</p><span class="promo-code">USE CODE <b>HELLOSUNDAY</b></span></div><div class="promo-image"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=85" alt="Freshly made burger and fries"></div><span class="promo-sparkle">✳</span></section>
+      <section class="menu-section"><div class="section-heading"><div><span class="eyebrow">MADE WITH THE GOOD STUFF</span><h2>Find your <em>favourite.</em></h2></div><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search dishes" aria-label="Search dishes"><kbd>/</kbd></label></div>
+        <div id="categoryList" class="category-list" aria-label="Filter menu"></div>
+        <div id="menuGrid" class="menu-grid"></div>
+      </section>
+      <footer class="app-footer"><span>GOOD FOOD. GOOD MOOD.</span><span>Freshly made, just for you <b>✳</b></span><span>Sunday © 2026</span></footer>
+    </div>
+
+    <div id="ordersPage" class="page-shell hidden"><section class="orders-heading"><span class="eyebrow"><span class="eyebrow-dot"></span> YOUR SUNDAY FAVOURITES</span><h1>Good things <em>ordered.</em></h1><p>Everything you’ve tucked into, all in one place.</p></section><div id="ordersList" class="orders-list"></div></div>
+
+    <button id="cartFab" class="cart-fab" aria-label="Open cart"><span class="cart-icon">♧</span><span class="cart-fab-text">Your bag</span><span id="cartCount" class="cart-count">0</span><span class="cart-total" id="fabTotal">₹0</span><span>→</span></button>
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <aside id="cartDrawer" class="cart-drawer" aria-label="Your cart" aria-modal="true" role="dialog"><div class="drawer-head"><div><span class="eyebrow">THE GOOD STUFF</span><h2>Your bag <span id="drawerCount"></span></h2></div><button id="closeCart" class="close-button" aria-label="Close cart">×</button></div><div id="cartItems" class="cart-items"></div><div id="cartEmpty" class="cart-empty"><span>✳</span><h3>Your bag is taking a breather.</h3><p>Add something delicious from the menu.</p><button id="browseButton" class="text-button">Explore the menu →</button></div><div id="cartCheckout" class="cart-checkout"><div class="bill-line"><span>Subtotal</span><b id="subtotalValue">₹0</b></div><div class="bill-line"><span>Delivery</span><b class="free-delivery">FREE</b></div><div class="bill-line bill-total"><span>Total</span><b id="totalValue">₹0</b></div><div class="cod-note"><span>💵</span><div><b>Cash on delivery</b><small>Pay in cash when your food arrives.</small></div><span class="radio-dot"></span></div><button id="checkoutButton" class="button button-dark checkout-button">Place your order <span>→</span></button><small class="secure-note">Made fresh. Delivered with care.</small></div></aside>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
